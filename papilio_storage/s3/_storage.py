@@ -8,6 +8,7 @@ from typing import TYPE_CHECKING, Any, Literal
 
 from papilio_storage._base import Storage
 from papilio_storage._info import ObjectInfo
+from papilio_storage._range import CHUNK_SIZE
 from papilio_storage.s3._internal._exceptions import StorageExc, errors, translate
 from papilio_storage.s3._internal._requests import Version, batches, info, read_options
 
@@ -74,7 +75,7 @@ class S3Storage(Storage):
 
         def data() -> Generator[bytes, None, None]:
             with translate("read", self.bucket, key):
-                while part := body.read(262144):
+                while part := body.read(CHUNK_SIZE):
                     yield part
 
         with closing(body):

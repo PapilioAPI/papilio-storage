@@ -2,7 +2,8 @@ from collections.abc import Generator, Iterable, Mapping
 from itertools import islice
 from typing import Any, NotRequired, TypedDict, cast
 
-from papilio_storage._info import ObjectInfo, check_range
+from papilio_storage._info import ObjectInfo
+from papilio_storage._range import check_range
 
 
 class Version(TypedDict, total=False):

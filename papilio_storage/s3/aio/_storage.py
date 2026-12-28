@@ -10,6 +10,7 @@ from aiobotocore.session import AioSession, get_session
 from anyio import CancelScope
 
 from papilio_storage._info import ObjectInfo
+from papilio_storage._range import CHUNK_SIZE
 from papilio_storage.aio._base import Storage
 from papilio_storage.s3._internal._exceptions import StorageExc, errors, translate
 from papilio_storage.s3._internal._requests import Version, batches, info, read_options
@@ -73,7 +74,7 @@ class S3Storage(Storage):
 
         async def data() -> AsyncGenerator[bytes, None]:
             with translate("read", self.bucket, key):
-                while part := await body.read(262144):
+                while part := await body.read(CHUNK_SIZE):
                     yield part
 
         async with body:

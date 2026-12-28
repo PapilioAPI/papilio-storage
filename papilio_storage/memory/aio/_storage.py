@@ -3,7 +3,8 @@ from contextlib import asynccontextmanager
 
 from papilio_files.tools.exceptions import AlreadyExistsExc, NotFoundExc
 
-from papilio_storage._info import ObjectInfo, check_range
+from papilio_storage._info import ObjectInfo
+from papilio_storage._range import check_range
 from papilio_storage.aio._base import Storage
 
 

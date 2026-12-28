@@ -10,7 +10,8 @@ from uuid import uuid4
 from papilio_files.tools.exceptions import AlreadyExistsExc, NotFoundExc, PermissionExc, StorageExc
 
 from papilio_storage import Storage
-from papilio_storage._info import ObjectInfo, check_range
+from papilio_storage._info import ObjectInfo
+from papilio_storage._range import check_range, chunks
 from papilio_storage.sftp._paths import info, path
 
 if TYPE_CHECKING:
@@ -75,18 +76,7 @@ class SFTPStorage(Storage):
             with self.native.open(path(self.root, key), "rb") as file:
                 if offset:
                     file.seek(offset)
-
-                def data() -> Generator[bytes, None, None]:
-                    remaining = length
-                    while remaining is None or remaining > 0:
-                        chunk = file.read(262144 if remaining is None else min(remaining, 262144))
-                        if not chunk:
-                            break
-                        yield chunk
-                        if remaining is not None:
-                            remaining -= len(chunk)
-
-                yield data()
+                yield chunks(file.read, length)
 
     def delete(self, key: str) -> None:
         with suppress(NotFoundExc), translate("delete", key):

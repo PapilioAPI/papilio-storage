@@ -5,7 +5,8 @@ from opendal import AsyncOperator
 from papilio_files.streams.aio import reader, spool
 from papilio_files.tools.exceptions import NotFoundExc
 
-from papilio_storage._info import ObjectInfo, check_range
+from papilio_storage._info import ObjectInfo
+from papilio_storage._range import async_chunks, check_range
 from papilio_storage.aio import Storage
 from papilio_storage.remote._common import info, translate
 
@@ -40,20 +41,7 @@ class RemoteStorage(Storage):
             async with await self.native.open(key, "rb") as file:
                 if offset:
                     await file.seek(offset)
-
-                async def data() -> AsyncGenerator[bytes, None]:
-                    remaining = length
-                    while remaining is None or remaining > 0:
-                        chunk = await file.read(
-                            262144 if remaining is None else min(remaining, 262144)
-                        )
-                        if not chunk:
-                            break
-                        yield chunk
-                        if remaining is not None:
-                            remaining -= len(chunk)
-
-                yield data()
+                yield async_chunks(file.read, length)
 
     async def list(self, prefix: str = "") -> AsyncGenerator[ObjectInfo, None]:
         root = prefix.rpartition("/")[0]

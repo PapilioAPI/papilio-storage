@@ -7,7 +7,8 @@ from pathlib import Path
 from papilio_files.tools.exceptions import NotFoundExc
 
 from .._base import Storage
-from .._info import ObjectInfo, check_range
+from .._info import ObjectInfo
+from .._range import CHUNK_SIZE, check_range
 from ._directories import LocalDir
 from ._internal._exceptions import translate
 from ._internal._paths import info, reader, target, writer
@@ -72,7 +73,7 @@ class LocalStorage(Storage):
                 remaining = length
                 while remaining is None or remaining > 0:
                     with translate("read", key):
-                        part = file.read(262144 if remaining is None else min(remaining, 262144))
+                        part = file.read(CHUNK_SIZE if remaining is None else min(remaining, CHUNK_SIZE))
                     if not part:
                         return
                     yield part

@@ -1,7 +1,8 @@
-from collections.abc import AsyncGenerator, AsyncIterable, Generator
+from collections.abc import AsyncGenerator, AsyncIterable, Awaitable, Callable, Generator
 from contextlib import asynccontextmanager, contextmanager, suppress
 from posixpath import join
 from stat import S_ISDIR, S_ISREG
+from typing import cast
 from uuid import uuid4
 
 from asyncssh import (
@@ -13,7 +14,8 @@ from asyncssh import (
 )
 from papilio_files.tools.exceptions import AlreadyExistsExc, NotFoundExc, PermissionExc, StorageExc
 
-from papilio_storage._info import ObjectInfo, check_range
+from papilio_storage._info import ObjectInfo
+from papilio_storage._range import async_chunks, check_range
 from papilio_storage.aio import Storage
 from papilio_storage.sftp._paths import info, path
 
@@ -78,20 +80,9 @@ class SFTPStorage(Storage):
             async with self.native.open(path(self.root, key), "rb") as file:
                 if offset:
                     await file.seek(offset)
-
-                async def data() -> AsyncGenerator[bytes, None]:
-                    remaining = length
-                    while remaining is None or remaining > 0:
-                        chunk = await file.read(
-                            262144 if remaining is None else min(remaining, 262144)
-                        )
-                        if not chunk:
-                            break
-                        yield chunk
-                        if remaining is not None:
-                            remaining -= len(chunk)
-
-                yield data()
+                # AsyncSSH annotates both text and binary reads with AnyStr.
+                read = cast(Callable[[int], Awaitable[bytes]], file.read)
+                yield async_chunks(read, length)
 
     async def delete(self, key: str) -> None:
         with suppress(NotFoundExc), translate("delete", key):

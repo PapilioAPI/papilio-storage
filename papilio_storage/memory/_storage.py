@@ -4,7 +4,8 @@ from contextlib import contextmanager
 from papilio_files.tools.exceptions import AlreadyExistsExc, NotFoundExc
 
 from papilio_storage._base import Storage
-from papilio_storage._info import ObjectInfo, check_range
+from papilio_storage._info import ObjectInfo
+from papilio_storage._range import check_range
 
 
 class MemoryStorage(Storage):
