@@ -4,26 +4,42 @@
     <img src="assets/banner-light.svg" width="540" alt="Papilio Storage">
   </picture>
   <h1>Papilio Storage</h1>
-  <p dir="rtl">ذخیرهٔ فایل روی دیسک، در حافظه و در مقصدهای راه دور از جمله S3 و SFTP</p>
-
-[English](README.md) · [برنامهٔ آزمون](tests/README.md) · [MIT](LICENSE)
-
 </div>
 
-## وضعیت توسعه
+[English](README.md) · [راهنما](docs/README.md) · [معماری](ARCHITECTURE.md) · [مشارکت](CONTRIBUTING.md) · [امنیت](SECURITY.md) · [MIT](LICENSE)
 
-این مخزن خصوصی فعلاً ساختار اولیهٔ بسته را برای پایتون ۳.۱۱ و بالاتر دارد.
-رابط برنامه‌نویسی هنوز در مرحلهٔ طراحی است.
+ذخیره و بازیابی همگام و ناهمگام در حافظه، دیسک، S3، SFTP و فضای دور با امکان استفاده از چند مقصد.
 
-[پیاده‌سازی فعلی](https://github.com/PapilioAPI/papilio-files/tree/main/src/papilio_files/storage)
+هر مقصد را جداگانه تنظیم کنید. برای آزمایش از حافظه و برای ذخیرهٔ پایدار از دیسک یا کلاینت راه دور استفاده کنید.
 
-## نصب محلی
+## نصب از سورس
 
-این دستورها را در محیط مجازی و از ریشهٔ مخزن اجرا کنید.
+نسخهٔ توسعه • پایتون >=3.11. در محیط مجازی و از ریشهٔ مخزن اجرا کنید.
 
 ```sh
-python -m pip install .
-python -c "import papilio_storage"
+python -m pip install "papilio-files @ git+https://github.com/PapilioAPI/papilio-files.git@main" .
 ```
 
-در صورت موفقیت، دستور دوم بدون نمایش پیام پایان می‌یابد.
+وابستگی‌های خانواده از شاخهٔ اصلی دریافت می‌شوند. برای نصب تکرارپذیر، شناسهٔ کامیت را جایگزین `main` کنید.
+
+## نمونه
+
+```python
+from papilio_storage.memory import MemoryStorage
+
+store = MemoryStorage()
+store.write("note", [b"hello"])
+assert store.exists("note")
+```
+
+## امکانات اختیاری
+
+`remote`, `sftp`, `sftp-aio`, `local`, `local-aio`, `s3`, `s3-aio`, `watch`, `dishka`, `all`
+
+نمونهٔ نصب
+
+```sh
+python -m pip install "papilio-files @ git+https://github.com/PapilioAPI/papilio-files.git@main" ".[remote]"
+```
+
+[راهنمای استفاده و تنظیمات](docs/README.md) · [GitHub Issues](https://github.com/PapilioAPI/papilio-storage/issues)
