@@ -73,7 +73,8 @@ class LocalStorage(Storage):
                 remaining = length
                 while remaining is None or remaining > 0:
                     with translate("read", key):
-                        part = file.read(CHUNK_SIZE if remaining is None else min(remaining, CHUNK_SIZE))
+                        size = CHUNK_SIZE if remaining is None else min(remaining, CHUNK_SIZE)
+                        part = file.read(size)
                     if not part:
                         return
                     yield part

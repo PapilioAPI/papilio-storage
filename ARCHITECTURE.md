@@ -23,3 +23,7 @@ graph LR
 ## Import migration
 
 This project owns the `storage` functionality extracted from `papilio-files`. Import it through `papilio_storage`. [See usage](docs/README.md).
+
+## Bounded reads
+
+SFTP and OpenDAL select the file handle and starting offset. The shared range reader limits the next request to the remaining bytes and counts the bytes actually returned. Local and S3 keep their native read paths.
