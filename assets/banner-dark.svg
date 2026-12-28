@@ -8,10 +8,10 @@
       <stop stop-color="#ffffff"/><stop offset="1" stop-color="#d0dbe0"/>
     </linearGradient>
     <linearGradient id="accent" x1="0" x2="100%" y1="100%" y2="0">
-      <stop stop-color="#ffb04e"/><stop offset="1" stop-color="#ff668a"/>
+      <stop stop-color="#e977e8"/><stop offset="1" stop-color="#f0a3bf"/>
     </linearGradient>
     <linearGradient id="word-accent" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="0" y2="23">
-      <stop stop-color="#ffb04e"/><stop offset="1" stop-color="#ff668a"/>
+      <stop stop-color="#e977e8"/><stop offset="1" stop-color="#f0a3bf"/>
     </linearGradient>
   </defs>
   <g fill="url(#family)">
@@ -24,7 +24,7 @@
   <g transform="translate(331 105) rotate(-23)" fill="none" stroke="#145941" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round">
     <path d="M-11 -14H4L12 -6V14H-11ZM4 -14V-6H12M-5 1H5M-5 7H2"/>
   </g>
-  <g transform="translate(426 157.4) scale(3.5502)" fill="none" stroke-width="4.65" stroke-linecap="round" stroke-linejoin="round">
+  <g transform="translate(431 158.0) scale(3.5000)" fill="none" stroke-width="4.65" stroke-linecap="round" stroke-linejoin="round">
     <path transform="translate(0)" stroke="url(#word-family)" d="M2.6 7V23.6M2.6 12.4a5.6 5.6 0 1 0 11.2 0a5.6 5.6 0 1 0-11.2 0"/>
     <path transform="translate(17)" stroke="url(#word-family)" d="M13.8 12.4a5.6 5.6 0 1 1-11.2 0a5.6 5.6 0 1 1 11.2 0M13.8 7v11"/>
     <path transform="translate(34)" stroke="url(#word-family)" d="M2.6 7V23.6M2.6 12.4a5.6 5.6 0 1 0 11.2 0a5.6 5.6 0 1 0-11.2 0"/>
@@ -34,11 +34,11 @@
     <path transform="translate(72)" stroke="url(#word-family)" d="M14 12.4a5.6 5.6 0 1 1-11.2 0a5.6 5.6 0 1 1 11.2 0"/>
     <path transform="translate(89)" stroke="url(#word-family)" d="M2.2 12.4h5.1"/>
     <path transform="translate(101)" stroke="url(#word-accent)" d="M12 8C8 5 2 7 3 10C4 13 13 11 13 15C13 18 7 19 2 17"/>
-    <path transform="translate(116)" stroke="url(#word-accent)" d="M4 3V14Q4 18 10 18M1 7H10"/>
-    <path transform="translate(129)" stroke="url(#word-accent)" d="M14 12.4a5.6 5.6 0 1 1-11.2 0a5.6 5.6 0 1 1 11.2 0"/>
-    <path transform="translate(146)" stroke="url(#word-accent)" d="M2.6 18V7M2.6 12Q3 6.7 10 6.7"/>
-    <path transform="translate(158)" stroke="url(#word-accent)" d="M13.8 12.4a5.6 5.6 0 1 1-11.2 0a5.6 5.6 0 1 1 11.2 0M13.8 7v11"/>
-    <path transform="translate(175)" stroke="url(#word-accent)" d="M14 12.4a5.6 5.6 0 1 1-11.2 0a5.6 5.6 0 1 1 11.2 0M14 7V18Q14 24 8 24Q5 24 3 22"/>
-    <path transform="translate(192)" stroke="url(#word-accent)" d="M2.6 12.3H14c-.1-3.1-2.2-5.6-5.6-5.6a5.7 5.7 0 0 0 0 11.4c1.8 0 3.4-.7 4.5-1.6"/>
+    <path transform="translate(118)" stroke="url(#word-accent)" d="M4 3V14Q4 18 10 18M1 7H10"/>
+    <path transform="translate(130)" stroke="url(#word-accent)" d="M14 12.4a5.6 5.6 0 1 1-11.2 0a5.6 5.6 0 1 1 11.2 0"/>
+    <path transform="translate(147)" stroke="url(#word-accent)" d="M2.6 18V7M2.6 12Q3 6.7 10 6.7"/>
+    <path transform="translate(159)" stroke="url(#word-accent)" d="M13.8 12.4a5.6 5.6 0 1 1-11.2 0a5.6 5.6 0 1 1 11.2 0M13.8 7v11"/>
+    <path transform="translate(176)" stroke="url(#word-accent)" d="M14 12.4a5.6 5.6 0 1 1-11.2 0a5.6 5.6 0 1 1 11.2 0M14 7V18Q14 24 8 24Q5 24 3 22"/>
+    <path transform="translate(193)" stroke="url(#word-accent)" d="M2.6 12.3H14c-.1-3.1-2.2-5.6-5.6-5.6a5.7 5.7 0 0 0 0 11.4c1.8 0 3.4-.7 4.5-1.6"/>
   </g>
 </svg>
