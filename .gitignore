@@ -1,13 +1,11 @@
+.venv*/
+*.egg-info/
 __pycache__/
 *.py[cod]
-.venv/
 .pytest_cache/
 .ruff_cache/
 .coverage
-build/
 dist/
-.venv-*/
-*.egg-info/
+build/
 .env
-.env.*
-!.env.example
+uv.lock
