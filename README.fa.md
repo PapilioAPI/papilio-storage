@@ -1,7 +1,7 @@
 <div align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
-    <img src="assets/banner-light.svg" width="540" alt="Papilio Storage">
+    <img src="assets/banner-light.svg" width="1120" alt="Papilio Storage">
   </picture>
   <h1>Papilio Storage</h1>
 </div>
@@ -12,9 +12,9 @@
 
 هر مقصد را جداگانه تنظیم کنید. برای آزمایش از حافظه و برای ذخیرهٔ پایدار از دیسک یا کلاینت راه دور استفاده کنید.
 
-## نصب از سورس
+## نصب از کد محلی
 
-نسخهٔ توسعه • پایتون >=3.11. در محیط مجازی و از ریشهٔ مخزن اجرا کنید.
+پایتون >=3.11 · دستور را از ریشهٔ مخزن در یک محیط مجازی اجرا کنید.
 
 ```sh
 python -m pip install "papilio-files @ git+https://github.com/PapilioAPI/papilio-files.git@main" .
@@ -41,5 +41,9 @@ assert store.exists("note")
 ```sh
 python -m pip install "papilio-files @ git+https://github.com/PapilioAPI/papilio-files.git@main" ".[remote]"
 ```
+
+## بسته‌های مرتبط
+
+[`papilio-files`](https://github.com/PapilioAPI/papilio-files) · [همهٔ بسته‌های Papilio](https://github.com/PapilioAPI/papilio/blob/main/README.fa.md#ابزارهای-اکوسیستم)
 
 [راهنمای استفاده و تنظیمات](docs/README.md) · [GitHub Issues](https://github.com/PapilioAPI/papilio-storage/issues)

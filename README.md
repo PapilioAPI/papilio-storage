@@ -1,7 +1,7 @@
 <div align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
-    <img src="assets/banner-light.svg" width="540" alt="Papilio Storage">
+    <img src="assets/banner-light.svg" width="1120" alt="Papilio Storage">
   </picture>
   <h1>Papilio Storage</h1>
 </div>
@@ -12,9 +12,9 @@ Read and write through memory, local, S3, SFTP and remote stores. Use a single s
 
 Configure each destination independently. Test with memory, then choose local storage or a remote client and manage its lifetime explicitly.
 
-## Install from source
+## Install from a checkout
 
-Development build • Python >=3.11. Run in a virtual environment from the repository root.
+Python >=3.11 · Run from the repository root in a virtual environment.
 
 ```sh
 python -m pip install "papilio-files @ git+https://github.com/PapilioAPI/papilio-files.git@main" .
@@ -41,5 +41,9 @@ Example installation
 ```sh
 python -m pip install "papilio-files @ git+https://github.com/PapilioAPI/papilio-files.git@main" ".[remote]"
 ```
+
+## Related packages
+
+[`papilio-files`](https://github.com/PapilioAPI/papilio-files) · [All Papilio packages](https://github.com/PapilioAPI/papilio#explore-the-ecosystem)
 
 [Usage and configuration](docs/README.md) · [GitHub Issues](https://github.com/PapilioAPI/papilio-storage/issues)
