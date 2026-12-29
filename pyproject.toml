@@ -4,13 +4,13 @@ build-backend = "hatchling.build"
 
 [project]
 name = "papilio-storage"
-version = "0.1.0"
+version = "0.0.1"
 description = "Local, in-memory and remote file storage including S3 and SFTP"
 requires-python = ">=3.11"
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
-dependencies = ["papilio-files==0.1.0"]
+dependencies = ["papilio-files==0.0.1"]
 
 [project.optional-dependencies]
 remote = ["opendal>=0.48,<0.49", "anyio>=4.12,<5"]
